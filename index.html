@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10120e">
+  <meta name="description" content="Trade Mojo: live gold and silver spot, MNQ 2-minute chart with 20 and 200 SMA, and Roth IRA swing trigger levels.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Trade Mojo">
+  <title>Trade Mojo</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/dash.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./">
+        <span class="mark" aria-hidden="true">T</span>
+        <span><span class="brand-name">Trade <span>Mojo</span></span><span class="brand-tag">Metals · MNQ · Roth IRA</span></span>
+      </a>
+      <div class="header-actions">
+        <button class="btn btn-gold" type="button" id="refresh-all">Refresh</button>
+        <button class="icon-btn" type="button" id="theme-toggle" title="Toggle theme" aria-label="Toggle color theme">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <h1>Trading dashboard</h1>
+        <p class="lede">Live gold and silver spot, the MNQ 2-minute chart with its 20 and 200 SMA, and Roth IRA swing trigger levels. Facts and levels only.</p>
+      </div>
+      <div class="meta-row">
+        <span class="pill" id="clock">Central Time</span>
+      </div>
+    </section>
+
+    <nav class="jump" aria-label="Sections">
+      <a href="#metals">Gold &amp; Silver</a>
+      <a href="#mnq">MNQ 2m</a>
+      <a href="#roth">Roth IRA</a>
+    </nav>
+
+    <section class="card section" id="metals" aria-labelledby="metals-h">
+      <div class="section-head">
+        <div>
+          <h2 id="metals-h">Gold &amp; Silver spot</h2>
+          <p class="muted small" id="metals-updated">Updating…</p>
+        </div>
+        <button class="btn" type="button" id="metals-refresh">Refresh</button>
+      </div>
+      <p class="notice" id="metals-error" hidden></p>
+      <div class="metal-grid" id="metal-grid" aria-live="polite">
+        <article class="metal" id="metal-xau"><div class="metal-name">Gold <span>XAU</span></div><div class="metal-price">…</div></article>
+        <article class="metal" id="metal-xag"><div class="metal-name">Silver <span>XAG</span></div><div class="metal-price">…</div></article>
+      </div>
+      <div class="ratio-row">
+        <div><span class="k">Gold/Silver ratio</span><span class="v" id="gs-ratio">…</span></div>
+        <div><span class="k">Metals market</span><span class="v" id="metals-market">…</span></div>
+      </div>
+      <p class="muted tiny">Last price from Gold API. Bid, ask and day change from Standard Bullion. Refreshes on load, every 60 seconds, and on Refresh.</p>
+    </section>
+
+    <section class="card section" id="mnq" aria-labelledby="mnq-h">
+      <div class="section-head">
+        <div>
+          <h2 id="mnq-h">MNQ 2-minute chart</h2>
+          <p class="muted small" id="mnq-updated">Loading…</p>
+        </div>
+        <span class="pill" id="mnq-market"><span class="dot"></span> …</span>
+      </div>
+      <p class="notice" id="mnq-note" hidden></p>
+      <div class="stat-grid" id="mnq-stats">
+        <div class="stat"><span class="k">Last price</span><span class="v" id="mnq-price">…</span><span class="s" id="mnq-chg"></span></div>
+        <div class="stat s20"><span class="k">20 SMA</span><span class="v" id="mnq-sma20">…</span><span class="s" id="mnq-d20"></span></div>
+        <div class="stat s200"><span class="k">200 SMA</span><span class="v" id="mnq-sma200">…</span><span class="s" id="mnq-d200"></span></div>
+        <div class="stat pos"><span class="k">Position</span><span class="v small-v" id="mnq-pos">…</span><span class="s" id="mnq-cross"></span></div>
+      </div>
+      <div class="chart-box">
+        <canvas id="mnq-chart" role="img" aria-label="MNQ 2-minute candlestick chart with 20 SMA and 200 SMA"></canvas>
+      </div>
+      <div class="legend">
+        <span><i class="sw up"></i>Up bar</span>
+        <span><i class="sw down"></i>Down bar</span>
+        <span><i class="sw l20"></i>20 SMA</span>
+        <span><i class="sw l200"></i>200 SMA</span>
+        <span class="muted" id="mnq-bars"></span>
+      </div>
+      <p class="muted tiny">Micro E-mini Nasdaq-100 futures (MNQ=F), 2-minute bars from Yahoo Finance. SMAs are simple averages of 2-minute closes, including the latest price. Data file refreshes about every 5 minutes while CME futures are open; this page reloads it every 60 seconds.</p>
+    </section>
+
+    <section class="card section" id="roth" aria-labelledby="roth-h">
+      <div class="section-head">
+        <div>
+          <h2 id="roth-h">Roth IRA swing triggers</h2>
+          <p class="muted small" id="roth-updated">Loading…</p>
+        </div>
+        <span class="pill" id="roth-market"><span class="dot"></span> …</span>
+      </div>
+      <p class="notice" id="roth-note" hidden></p>
+
+      <h3 class="sub">Active triggers</h3>
+      <div id="roth-active" class="active-list"></div>
+
+      <h3 class="sub">Near triggers</h3>
+      <div id="roth-near" class="active-list"></div>
+
+      <details class="watch" id="roth-all" open>
+        <summary>Full watchlist (<span id="roth-count">0</span> tickers)</summary>
+        <div class="table-scroll">
+          <table class="wl" id="roth-table">
+            <thead>
+              <tr><th>Ticker</th><th>Status</th><th class="num">Close</th><th class="num">Day</th><th class="num">RSI</th><th class="num">20 DMA</th><th class="num">50 DMA</th><th class="num">200 DMA</th><th>Trigger level</th><th class="num">Dist</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="wl-cards" id="roth-cards"></div>
+      </details>
+
+      <details class="rules">
+        <summary>Plan rules used for these statuses</summary>
+        <ul id="roth-rules"></ul>
+        <p class="muted tiny" id="roth-legend"></p>
+      </details>
+      <p class="muted tiny">Daily bars from Yahoo Finance. Levels are computed from daily closes, swing highs and lows, and the levels in the Roth IRA plan. Statuses describe where price sits relative to those plan conditions. Facts and levels only, not financial advice.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>Indicative prices, not quotes, not financial advice.</strong> Figures can be delayed or wrong. Verify before you trade.</p>
+      <p>Gold and silver last prices: <a href="https://gold-api.com">Gold API</a>. Bid, ask and day change: <a href="https://standardbullion.com">Data by Standard Bullion</a>. MNQ futures and ETF and stock daily bars: Yahoo Finance. All times are Central Time (CT).</p>
+    </div>
+  </footer>
+  <script src="js/app.js"></script>
+</body>
+</html>

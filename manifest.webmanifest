@@ -1,0 +1,15 @@
+{
+  "name": "Trade Mojo",
+  "short_name": "Trade Mojo",
+  "description": "Live gold and silver spot, MNQ 2-minute chart with 20 and 200 SMA, and Roth IRA swing trigger levels.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#10120e",
+  "theme_color": "#10120e",
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
